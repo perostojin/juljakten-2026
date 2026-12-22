@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102922">
+  <title>Juljakten 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <main class="game">
+    <header class="masthead">
+      <div class="crest" aria-hidden="true">✦</div>
+      <p class="eyebrow">JULAFTON · 2026</p>
+      <h1>Juljakten</h1>
+    </header>
+    <section class="collection" aria-labelledby="collectionTitle">
+      <div class="collection-header"><h2 id="collectionTitle">Insamlade kodtecken</h2><span id="count">0 av 5</span></div>
+      <div class="tokens" id="tokens"></div>
+    </section>
+    <section class="card" aria-labelledby="riddleTitle">
+      <div class="step-header"><span id="stepBadge" class="step-badge"></span><div class="progress" id="progress" aria-hidden="true"></div></div>
+      <h2 id="riddleTitle"></h2>
+      <p class="riddle" id="riddleText"></p>
+      <div id="puzzle"></div>
+      <form id="answerForm" autocomplete="off" novalidate>
+        <label id="answerLabel" for="answerInput">Ditt svar</label>
+        <input id="answerInput" spellcheck="false" autocapitalize="off" required>
+        <div id="letterField" hidden><label for="letterInput">Det sista tecknet</label><input id="letterInput" maxlength="1" autocapitalize="characters" spellcheck="false"></div>
+        <button class="primary" type="submit" id="submitBtn">Lås upp ledtråden</button>
+        <p id="feedback" class="feedback" role="status"></p>
+      </form>
+      <details class="help" id="help"><summary>Behöver ni en ledtråd?</summary><p id="helpText"></p></details>
+      <div id="successBox" class="success" hidden aria-live="polite"></div>
+      <div id="lockedBox" class="locked" hidden></div>
+    </section>
+    <footer><button id="resetBtn" class="reset" type="button">Starta om jakten</button></footer>
+  </main>
+</body>
+</html>
