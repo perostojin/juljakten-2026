@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102922">
+  <title>Välkommen till Juljakten 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .welcome-card{text-align:center;padding:clamp(22px,6vw,42px)}
+    .welcome-card h2{font-size:clamp(2rem,7vw,3rem);margin-bottom:20px}
+    .welcome-copy{max-width:440px;margin:auto;text-align:left;line-height:1.75;color:#e3e7d9}
+    .welcome-copy p+p{margin-top:16px}
+    .welcome-card .signoff{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:1.15rem;margin:24px 0 0;text-align:center}
+    .welcome-card .primary{display:block;text-decoration:none;text-align:center;margin:26px 0 0}
+    .welcome-card .phone-note{font-size:.8rem;color:var(--muted);max-width:390px;margin:12px auto 0}
+    .seal{width:75px;height:75px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 30% 20%,#b96750,#7c2d28 65%);border:3px double #e1aa78;box-shadow:0 6px 16px #0006;color:#f1d8ae;font-size:30px;font-family:Georgia,serif}
+    .welcome-footer{color:var(--muted);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <main class="game">
+    <header class="masthead">
+      <div class="crest" aria-hidden="true">✦</div>
+      <p class="eyebrow">JULAFTON · 2026</p>
+      <h1>Juljakten</h1>
+    </header>
+    <section class="card welcome-card" aria-labelledby="welcome-title">
+      <div class="seal" aria-hidden="true">✦</div>
+      <p class="step-badge" style="margin-bottom:10px">Ett brev från tomten</p>
+      <h2 id="welcome-title">Välkomna, julagenter!</h2>
+      <div class="welcome-copy">
+        <p>God jul! I år har jag gömt något alldeles speciellt åt er. Men den här gången räcker det inte att leta under granen. För att hitta julens hemlighet måste ni lösa ett uppdrag tillsammans.</p>
+        <p>Under jakten väntar gåtor, hemliga kodtecken och gömda QR-koder. Varje löst gåta tar er ett steg närmare målet.</p>
+        <p><strong>Samarbeta, tänk kreativt och håll ögonen öppna.</strong> Kom ihåg att även små detaljer kan vara viktiga.</p>
+        <p class="signoff">Jag tror på er.<br>God jul önskar tomten!</p>
+      </div>
+      <a class="primary" href="index.html?step=1">Starta julklappsjakten</a>
+      <p class="phone-note">Använd samma mobil och webbläsare under hela jakten så att era ledtrådar sparas.</p>
+    </section>
+    <footer class="welcome-footer">Tomtens hemliga uppdrag</footer>
+  </main>
+  <script>
+    for (let i=0;i<24;i++) {
+      const flake=document.createElement('span');
+      flake.className='flake'; flake.textContent='·';
+      flake.style.left=`${Math.random()*100}%`;
+      flake.style.fontSize=`${12+Math.random()*20}px`;
+      flake.style.animationDuration=`${8+Math.random()*12}s`;
+      flake.style.animationDelay=`${-Math.random()*18}s`;
+      document.getElementById('snow').append(flake);
+    }
+  </script>
+</body>
+</html>
